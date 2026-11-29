@@ -3,16 +3,16 @@
 Highest temperature of the Amsterdam day at Schiphol, in whole °C: the highest half-hourly airport report (the figure the Weather Underground history page is built from). Each degree gets its own probability.
 
 ```
-Sun 29 Nov, issued Sun 06:00
-    3 °C   7%
-    4 °C  37%
-    5 °C  43%   most likely
-    6 °C  11%
+Sun 29 Nov, issued Sun 09:00
+    3 °C   6%
+    4 °C  36%
+    5 °C  44%   most likely
+    6 °C  12%
     7 °C   1%
   other    1%
 Maximum so far today: 3 °C.
-Standard forecast 4 °C: 55% chance the maximum is higher, 8% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 13% (typical 20%).
+Standard forecast 4 °C: 58% chance the maximum is higher, 6% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 14% (typical 19%).
 ```
 
 ```
