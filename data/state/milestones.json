@@ -277,6 +277,9 @@
    "collection_problems": 0,
    "reproduced": "ok",
    "warnings": 2
+  },
+  "2026-12-01": {
+   "reproduced": "ok"
   }
  },
  "events": [
