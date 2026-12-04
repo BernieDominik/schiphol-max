@@ -1882,3 +1882,27 @@
 {"ts": "2026-12-04T10:02:39Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 47/60 clean days in a row."}
 {"ts": "2026-12-04T10:02:39Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-04T10:02:40Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-04T11:02:40Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:40Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1796342400, 'aifs_single': 1796342400, 'harmonie_nl': 1796364000, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1796342400, 'ukmo_global': 1796342400, 'arpege_europe': 1796364000}"}
+{"ts": "2026-12-04T11:02:40Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:41Z", "job": "single_runs", "event": "success", "detail": "{'2026-12-04T06:00:00Z': {'arpege_europe': 'ok'}}"}
+{"ts": "2026-12-04T11:02:41Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:45Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-04T11:02:45Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:46Z", "job": "mosmix", "event": "success", "detail": "['2026120409']"}
+{"ts": "2026-12-04T11:02:46Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:46Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-04T11:02:46Z", "job": "iem_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:46Z", "job": "iem_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-04T11:02:46Z", "job": "knmi_daily", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:46Z", "job": "knmi_daily", "event": "success", "detail": ""}
+{"ts": "2026-12-04T11:02:46Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:47Z", "job": "ingest", "event": "success", "detail": "4"}
+{"ts": "2026-12-04T11:02:56Z", "job": "forecast noon 2026-12-04", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:56Z", "job": "forecast noon 2026-12-04", "event": "success", "detail": "True"}
+{"ts": "2026-12-04T11:02:56Z", "job": "settle", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:56Z", "job": "settle", "event": "success", "detail": "0"}
+{"ts": "2026-12-04T11:02:56Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:56Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 47/60 clean days in a row."}
+{"ts": "2026-12-04T11:02:56Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-04T11:02:56Z", "job": "forecast page", "event": "success", "detail": "2 days"}
