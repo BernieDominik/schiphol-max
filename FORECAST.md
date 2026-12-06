@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 1% (typical 4%)
 ```
 
 ```
-Mon 7 Dec, issued Sat 21:00
-    5 °C   6%
-    6 °C  21%
-    7 °C  35%   most likely
-    8 °C  26%
-    9 °C   9%
-  other    3%
-Standard forecast 7 °C: 36% chance the maximum is higher, 29% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 18% (typical 23%).
+Mon 7 Dec, issued Sun 21:00
+    6 °C   5%
+    7 °C  25%
+    8 °C  41%   most likely
+    9 °C  23%
+   10 °C   4%
+  other    2%
+Standard forecast 8 °C: 28% chance the maximum is higher, 31% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 11% (typical 17%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Mon 07 Dec | 7 °C | 35% | 97% |
-| Tue 08 Dec | 9 °C | 30% | 94% |
-| Wed 09 Dec | 11 °C | 24% | 86% |
-| Thu 10 Dec | 11 °C | 19% | 77% |
-| Fri 11 Dec | 9 °C | 16% | 69% |
-| Sat 12 Dec | 8 °C | 14% | 64% |
+| Tue 08 Dec | 9 °C | 33% | 96% |
+| Wed 09 Dec | 11 °C | 29% | 93% |
+| Thu 10 Dec | 10 °C | 24% | 86% |
+| Fri 11 Dec | 9 °C | 19% | 78% |
+| Sat 12 Dec | 8 °C | 16% | 68% |
+| Sun 13 Dec | 5 °C | 14% | 64% |
 
 **System status:** All runs live since 2026-10-17. 60-day soak: 49/60 clean days in a row.
 
