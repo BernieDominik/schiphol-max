@@ -3554,3 +3554,21 @@
 {"ts": "2026-12-07T03:02:47Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 0/60 clean days in a row."}
 {"ts": "2026-12-07T03:02:47Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-07T03:02:47Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-07T04:02:30Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:31Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1796580000, 'aifs_single': 1796580000, 'harmonie_nl': 1796601600, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1796580000, 'ukmo_global': 1796580000, 'arpege_europe': 1796601600}"}
+{"ts": "2026-12-07T04:02:31Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:32Z", "job": "single_runs", "event": "success", "detail": "{'2026-12-06T18:00:00Z': {'ukmo_global': 'ok'}, '2026-12-07T00:00:00Z': {'arpege_europe': 'ok'}}"}
+{"ts": "2026-12-07T04:02:32Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:39Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-07T04:02:39Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:40Z", "job": "mosmix", "event": "success", "detail": "[]"}
+{"ts": "2026-12-07T04:02:40Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:41Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-07T04:02:41Z", "job": "iem_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:41Z", "job": "iem_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-07T04:02:41Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:43Z", "job": "ingest", "event": "success", "detail": "4"}
+{"ts": "2026-12-07T04:02:46Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:46Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 0/60 clean days in a row."}
+{"ts": "2026-12-07T04:02:46Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-07T04:02:46Z", "job": "forecast page", "event": "success", "detail": "2 days"}
