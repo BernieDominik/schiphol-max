@@ -4080,3 +4080,19 @@
 {"ts": "2026-12-08T00:02:55Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 0/60 clean days in a row."}
 {"ts": "2026-12-08T00:02:55Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-08T00:02:55Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-08T01:02:43Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:43Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1796666400, 'aifs_single': 1796666400, 'harmonie_nl': 1796677200, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1796666400, 'ukmo_global': 1796644800, 'arpege_europe': 1796666400}"}
+{"ts": "2026-12-08T01:02:43Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:43Z", "job": "single_runs", "event": "success", "detail": "{}"}
+{"ts": "2026-12-08T01:02:43Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:43Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-08T01:02:43Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:45Z", "job": "mosmix", "event": "success", "detail": "[]"}
+{"ts": "2026-12-08T01:02:45Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:45Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-08T01:02:45Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:46Z", "job": "ingest", "event": "success", "detail": "2"}
+{"ts": "2026-12-08T01:02:50Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:50Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 0/60 clean days in a row."}
+{"ts": "2026-12-08T01:02:50Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-08T01:02:50Z", "job": "forecast page", "event": "success", "detail": "2 days"}
