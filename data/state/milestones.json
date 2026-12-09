@@ -326,6 +326,9 @@
   }
  ],
  "m0_m7_passed": "2026-10-16",
+ "notes": [
+  "30 Nov - 8 Dec 2026: ICON-D2 and ICON-EU runs were not collected (our collector relied on a stalled latest.json; the check misread it as a source gap). Under the rules these 9 days would have restarted the soak. The product owner decided on 9 Dec to keep counting. Forecasts on those days used 6 of 8 models."
+ ],
  "overrides": {},
  "same_day_from": "2026-10-17T05:02:33Z",
  "soak_passed": null,

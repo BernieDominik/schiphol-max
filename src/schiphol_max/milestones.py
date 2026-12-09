@@ -185,6 +185,7 @@ def finish_soak(cfg: Config, state: dict, first: date, last: date, get_ctx, log)
         "| --- | --- | --- | --- | --- |", *rows, "",
         f"Full live scorecard: `reports/scorecards/live_soak.md`.", "",
         f"Pre-registered calibration decision: {decision}",
+        *(["", "Exceptions (decided by the product owner):", *[f"- {n}" for n in state["notes"]]] if state.get("notes") else []),
     ])
     write_status_report(cfg, "M10.md", "M10 — Live soak", "PASS", text)
     with open(cfg.reports_dir / "decisions.md", "a") as fh:
