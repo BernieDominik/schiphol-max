@@ -24,10 +24,12 @@ def completeness(cfg: Config, con: sqlite3.Connection, store: RecordStore, day: 
         rows = dict(con.execute("SELECT run, status FROM single_run WHERE model=? AND run>=? AND run<?", (name, s, e)).fetchall())
         ok = sum(1 for t in expected if rows.get(t) == "ok")
         unavailable = sum(1 for t in expected if rows.get(t) == "unavailable")
-        # A run counts against us only once the source listed it, or a later run, as its newest.
+        # A run never asked for counts against us once the source listed it (or a later run) as its newest, or once
+        # it is old enough that the hourly probe must have asked for it (runs up to 6 h before the day ends).
         newest = con.execute("SELECT max(run) FROM publish WHERE model=? AND source='latest'", (name,)).fetchone()[0]
-        missing = [t for t in expected if t not in rows and newest is not None and newest >= t]
-        unlisted = [t for t in expected if t not in rows and (newest is None or newest < t)]
+        overdue = lambda t: (newest is not None and newest >= t) or t <= e - 6 * 3600
+        missing = [t for t in expected if t not in rows and overdue(t)]
+        unlisted = [t for t in expected if t not in rows and not overdue(t)]
         lines.append(f"| {name} | {len(expected)} | {ok} | {unavailable + len(unlisted)} | {len(missing)} |")
         if missing:
             problems.append(f"{name}: {len(missing)} runs never fetched ({', '.join(iso_z(t)[11:16] for t in missing)})")

@@ -163,14 +163,18 @@ def record_latest_runs(cfg: Config, http: Http, now: datetime) -> dict[str, int]
     return latest
 
 
+PROBE_AFTER = 6 * 3600
+
+
 def catch_up_single_runs(cfg: Config, http: Http, now: datetime, latest: dict[str, int], days: int = 3) -> dict:
     """Live collection: every archived run of the last `days` days up to each model's newest run."""
     start = to_ts(now) - days * 86400
     by_time: dict[int, list[str]] = {}
     for m in cfg.collect_models:
-        if m not in latest:
-            continue
-        for t in scheduled_runs(cfg, m, start, latest[m]):
+        # The bucket's latest.json can stall while the archive keeps filling (DWD models, 30 Nov 2026), so every
+        # scheduled run older than PROBE_AFTER is asked for as well; one not yet there is retried as unavailable.
+        newest = max(latest.get(m, 0), to_ts(now) - PROBE_AFTER)
+        for t in scheduled_runs(cfg, m, start, newest):
             # Retry runs marked unavailable while they are recent: a run asked for before it was published is not missing.
             if not have_single_run(cfg, m, t, include_unavailable=False):
                 by_time.setdefault(t, []).append(m)
