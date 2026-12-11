@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 3% (typical 4%)
 ```
 
 ```
-Sat 12 Dec, issued Thu 21:00
-    6 °C   7%
-    7 °C  23%
-    8 °C  35%   most likely
-    9 °C  24%
-   10 °C   8%
-  other    3%
-Standard forecast 8 °C: 34% chance the maximum is higher, 31% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 17% (typical 23%).
+Sat 12 Dec, issued Fri 21:00
+    6 °C   5%
+    7 °C  24%
+    8 °C  41%   most likely
+    9 °C  23%
+   10 °C   5%
+  other    2%
+Standard forecast 8 °C: 29% chance the maximum is higher, 30% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 11% (typical 17%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Sat 12 Dec | 8 °C | 35% | 97% |
-| Sun 13 Dec | 10 °C | 29% | 94% |
-| Mon 14 Dec | 11 °C | 24% | 87% |
-| Tue 15 Dec | 12 °C | 19% | 77% |
-| Wed 16 Dec | 10 °C | 16% | 68% |
-| Thu 17 Dec | 9 °C | 14% | 64% |
+| Sun 13 Dec | 10 °C | 33% | 96% |
+| Mon 14 Dec | 11 °C | 28% | 93% |
+| Tue 15 Dec | 12 °C | 24% | 87% |
+| Wed 16 Dec | 11 °C | 19% | 78% |
+| Thu 17 Dec | 9 °C | 16% | 69% |
+| Fri 18 Dec | 12 °C | 14% | 63% |
 
 **System status:** All runs live since 2026-10-17. 60-day soak: 54/60 clean days in a row.
 
