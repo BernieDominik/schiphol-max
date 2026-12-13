@@ -7380,3 +7380,6 @@
 {"ts": "2026-12-13T20:02:54Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 56/60 clean days in a row."}
 {"ts": "2026-12-13T20:02:54Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-13T20:02:54Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-13T21:03:21Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-13T21:03:21Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1797163200, 'aifs_single': 1797163200, 'harmonie_nl': 1797184800, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1797163200, 'ukmo_global': 1797141600, 'arpege_europe': 1797163200}"}
+{"ts": "2026-12-13T21:03:21Z", "job": "single_runs", "event": "start", "detail": ""}
