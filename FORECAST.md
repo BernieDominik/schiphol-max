@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 2% (typical 4%)
 ```
 
 ```
-Wed 16 Dec, issued Mon 21:00
-    9 °C  11%
-   10 °C  30%
-   11 °C  34%   most likely
-   12 °C  18%
-   13 °C   4%
-  other    3%
-Standard forecast 10 °C: 57% chance the maximum is higher, 14% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 25% (typical 23%).
+Wed 16 Dec, issued Tue 21:00
+    9 °C  10%
+   10 °C  34%
+   11 °C  38%   most likely
+   12 °C  14%
+   13 °C   2%
+  other    2%
+Standard forecast 10 °C: 55% chance the maximum is higher, 12% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 18% (typical 17%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Wed 16 Dec | 11 °C | 34% | 97% |
-| Thu 17 Dec | 9 °C | 30% | 94% |
-| Fri 18 Dec | 11 °C | 23% | 86% |
-| Sat 19 Dec | 9 °C | 19% | 77% |
-| Sun 20 Dec | 9 °C | 16% | 69% |
-| Mon 21 Dec | 9 °C | 14% | 64% |
+| Thu 17 Dec | 9 °C | 36% | 97% |
+| Fri 18 Dec | 10 °C | 28% | 93% |
+| Sat 19 Dec | 9 °C | 24% | 87% |
+| Sun 20 Dec | 9 °C | 19% | 77% |
+| Mon 21 Dec | 9 °C | 16% | 69% |
+| Tue 22 Dec | 7 °C | 14% | 64% |
 
 **System status:** All runs live since 2026-10-17. 60-day soak: 58/60 clean days in a row.
 
