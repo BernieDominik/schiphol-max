@@ -9065,3 +9065,25 @@
 {"ts": "2026-12-16T21:56:48Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 59/60 clean days in a row."}
 {"ts": "2026-12-16T21:56:48Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-16T21:56:48Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-16T22:02:32Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:02:33Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1797422400, 'aifs_single': 1797422400, 'harmonie_nl': 1797444000, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1797422400, 'ukmo_global': 1797400800, 'arpege_europe': 1797422400}"}
+{"ts": "2026-12-16T22:02:33Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:02:33Z", "job": "single_runs", "event": "success", "detail": "{}"}
+{"ts": "2026-12-16T22:02:33Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:02:43Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-16T22:02:43Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "mosmix", "event": "failure", "detail": "FetchError: https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/06240/kml/ -> ConnectTimeout: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Max retries exceeded with url: /weather/local_forecasts/mos/MOSMIX_L/single_stations/06240/kml/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendata.dwd.de', port=443) at 0x7fb6a9757aa0>, 'Connection to opendata.dwd.de timed out. (connect timeout=60)'))"}
+{"ts": "2026-12-16T22:10:18Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-16T22:10:18Z", "job": "iem_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "iem_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "knmi_daily", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "knmi_daily", "event": "success", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "ensemble", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "ensemble", "event": "success", "detail": ""}
+{"ts": "2026-12-16T22:10:18Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:19Z", "job": "ingest", "event": "success", "detail": "2"}
+{"ts": "2026-12-16T22:10:23Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:23Z", "job": "milestones", "event": "success", "detail": "All runs live since 2026-10-17. 60-day soak: 59/60 clean days in a row."}
+{"ts": "2026-12-16T22:10:23Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-16T22:10:23Z", "job": "forecast page", "event": "success", "detail": "2 days"}
