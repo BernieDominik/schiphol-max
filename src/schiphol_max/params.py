@@ -14,7 +14,7 @@ from .calibrate import fit_t_df
 from .correct import fit_correction, predict
 from .schedule import keys
 from .store import content_hash
-from .timeutil import UTC, iso_z, local_date, season
+from .timeutil import UTC, iso_z, local_date, parse_ts, season
 
 SEASONS = ("DJF", "MAM", "JJA", "SON")
 MIN_FIT_DAYS = 30
@@ -117,7 +117,11 @@ def refit(ctx, R: int) -> dict:
            # Method settings travel with the parameters, so a re-run uses exactly what was in force.
            "settings": {"blend_method": cfg["blend"]["method"], "distribution": cfg["calibration"]["distribution"],
                         "disagreement_spread": bool(cfg["calibration"]["disagreement_spread"]),
-                        "spread_method": cfg["calibration"].get("spread_method", "season")}}
+                        "spread_method": cfg["calibration"].get("spread_method", "season"),
+                        "mae_window_days": cfg["blend"]["mae_window_days"], "min_mae_days": cfg["blend"]["min_mae_days"],
+                        "mae_power": cfg["blend"]["mae_power"], "blend_exclude": list(cfg["blend"]["exclude"]),
+                        "nudge": {"window_h": cfg["sameday"]["error_window_hours"],
+                                  "typical_days": cfg["sameday"]["nudge_typical_days"]} if cfg["sameday"]["nudge"] else None}}
 
     # D1/D2: one correction per model and key, on all history known at R.
     for m in cfg.collect_models:
@@ -135,9 +139,19 @@ def refit(ctx, R: int) -> dict:
         out["sigma"][keystr(key)] = _sigma_table(ctx, key, R)
 
     # G3: same-day shift per issue hour.
-    from .sameday import fit_shift
+    from .sameday import fit_nudge, fit_shift, nudge_inputs
+    nudge = list(cfg["sameday"]["nudge"])
     for key in keys(cfg):
         if key[1] != 0:
+            continue
+        if nudge and key[0] in cfg["sameday"]["nudge_runs"]:
+            rows = []
+            for rec, y in record_errors(ctx, key, R, 100000, skip_degraded=False):
+                x = nudge_inputs(ctx, key[0], rec, parse_ts(rec["issued_at_utc"]), out["settings"]["nudge"])
+                if x is not None:
+                    rows.append((y - rec["mu_before_shift"], [x[n] for n in nudge]))
+            out["sameday"][key[0]] = fit_nudge(np.array([r[0] for r in rows]), np.array([r[1] for r in rows]), nudge,
+                                               cfg["sameday"]["nudge_ridge"], cfg["sameday"]["min_records"])
             continue
         rows = [(y - rec["mu_before_shift"], rec["error_so_far"])
                 for rec, y in record_errors(ctx, key, R, 100000, skip_degraded=False)

@@ -228,6 +228,12 @@ class Data:
                 return run
         return None
 
+    def run_at(self, model: str, run: int) -> Run | None:
+        """The exact run with this start time. Only for runs already used by a stored forecast."""
+        ms = self.models[model]
+        k = bisect_right(ms.run_times, run) - 1
+        return ms.runs[k] if k >= 0 and ms.run_times[k] == run else None
+
     def is_stale(self, model: str, used_run: int, issue: int) -> bool:
         """True when a newer scheduled run should normally have been out by `issue` but was not used."""
         spec = self.cfg.models[model]

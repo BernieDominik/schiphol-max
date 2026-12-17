@@ -10,8 +10,8 @@ from __future__ import annotations
 import numpy as np
 
 
-def inverse_mae_weights(maes: dict[str, float]) -> dict[str, float]:
-    inv = {m: 1.0 / max(v, 0.05) for m, v in maes.items()}
+def inverse_mae_weights(maes: dict[str, float], power: float = 1.0) -> dict[str, float]:
+    inv = {m: 1.0 / max(v, 0.05) ** power for m, v in maes.items()}
     total = sum(inv.values())
     return {m: v / total for m, v in inv.items()}
 

@@ -22,7 +22,7 @@ from .deviation import against_standard, standard_forecast
 from .learn import Pairs, corrected_history, running_bias
 from .params import keystr, refit
 from .record import summary_text
-from .sameday import blended_error, model_error_so_far
+from .sameday import blended_error, model_error_so_far, nudge_inputs
 from .schedule import slots_between, target_days
 from .store import ParamStore, RecordStore
 from .timeutil import UTC, iso_z, local_date, parse_ts, season, to_ts
@@ -59,11 +59,12 @@ def _r(x: float | None, nd: int) -> float | None:
 
 # ---------------------------------------------------------------- weights
 
-def model_maes(ctx: Ctx, key, issue: int, models: list[str], P: dict) -> dict[str, float]:
+def model_maes(ctx: Ctx, key, issue: int, models: list[str], P: dict, settings: dict) -> dict[str, float]:
     """E1: MAE of each model's corrected forecast as issued, over the last 60 days with a known target.
     Until a model has enough issued records, its corrections are replayed on the same days instead."""
     cfg, pairs, store = ctx.cfg, ctx.pairs, ctx.store
-    window = cfg["blend"]["mae_window_days"]
+    window = settings["mae_window_days"]
+    min_days = settings["min_mae_days"]
     today = local_date(issue).toordinal()
     k = store.records(key)
     errs: dict[str, list[float]] = {m: [] for m in models}
@@ -77,7 +78,7 @@ def model_maes(ctx: Ctx, key, issue: int, models: list[str], P: dict) -> dict[st
                 errs[e["name"]].append(abs(e["corrected"] - y))
     out = {}
     for m in models:
-        if len(errs[m]) >= cfg["blend"]["min_mae_days"]:
+        if len(errs[m]) >= min_days:
             out[m] = float(np.mean(errs[m]))
             continue
         pc = P["corrections"].get(m, {}).get(keystr(key))
@@ -105,7 +106,9 @@ def mlpol_history(ctx: Ctx, key, issue: int, models: list[str]) -> list[tuple[di
 
 # ---------------------------------------------------------------- one target day
 
-BASE_SETTINGS = {"blend_method": "inverse_mae", "distribution": "normal", "disagreement_spread": False}
+# What parameter sets saved before a setting existed were made with; never change these values.
+BASE_SETTINGS = {"blend_method": "inverse_mae", "distribution": "normal", "disagreement_spread": False,
+                 "mae_window_days": 60, "min_mae_days": 20, "mae_power": 1.0, "blend_exclude": [], "nudge": None}
 
 
 def forecast_day(ctx: Ctx, run: str, lead: int, day: date, issue: int, P: dict) -> tuple[dict, list] | None:
@@ -131,7 +134,7 @@ def forecast_day(ctx: Ctx, run: str, lead: int, day: date, issue: int, P: dict) 
             r = running_bias(res, pairs.bias_weight(m)[idx])
             c = float(predict(pc, rf.value, doy)) + r
             corrected[m] = c
-            if cfg.models[m].blend and len(idx) >= min_days:
+            if cfg.models[m].blend and m not in settings["blend_exclude"] and len(idx) >= min_days:
                 eligible.append(m)
         entries.append({"name": m, "run_time_utc": iso_z(rf.run) if rf.run is not None else None,
                         "raw": _r(rf.value, 2), "corrected": _r(c, 2), "weight": 0.0, "stale": rf.stale,
@@ -144,12 +147,12 @@ def forecast_day(ctx: Ctx, run: str, lead: int, day: date, issue: int, P: dict) 
     if settings["blend_method"] == "mlpol" and eligible:
         weights = mlpol_weights(mlpol_history(ctx, key, issue, pool), pool)
     else:
-        maes = model_maes(ctx, key, issue, pool, P)
+        maes = model_maes(ctx, key, issue, pool, P, settings)
         missing = [m for m in pool if m not in maes]
         if missing and maes:
             worst = max(maes.values())
             maes.update({m: worst for m in missing})
-        weights = inverse_mae_weights(maes) if maes else {m: 1 / len(pool) for m in pool}
+        weights = inverse_mae_weights(maes, settings["mae_power"]) if maes else {m: 1 / len(pool) for m in pool}
     weights = {m: w for m, w in weights.items() if m in corrected}
     tot = sum(weights.values()) or 1.0
     weights = {m: w / tot for m, w in weights.items()}
@@ -166,6 +169,9 @@ def forecast_day(ctx: Ctx, run: str, lead: int, day: date, issue: int, P: dict) 
         err = blended_error(errs, weights)
         shift = P["sameday"].get(run, {"a": 0.0, "k": 0.0})
         mu = mu + shift["a"] + (shift["k"] * err if err is not None else 0.0)
+        if shift.get("coef"):
+            x = nudge_inputs(ctx, run, {"target_day": day.isoformat(), "models": entries}, issue, settings["nudge"])
+            mu += sum(c * x[n] for n, c in shift["coef"].items()) if x is not None else 0.0
 
     cal = cfg["calibration"]
     srow = P["sigma"][ks][season(day)]

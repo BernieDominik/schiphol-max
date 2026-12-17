@@ -162,6 +162,8 @@ blend:
   method: inverse_mae                   # E1; "mlpol" is the E3 variant
   mae_window_days: 60
   min_mae_days: 20
+  mae_power: 1.0                        # weights ∝ 1 / MAE^power; higher = sharper (variants of 17 Dec 2026)
+  exclude: []                           # models still collected and corrected, but left out of the blend
   min_models: 3                         # fewer = degraded (E2)
 
 calibration:
@@ -181,6 +183,13 @@ calibration:
 sameday:
   error_window_hours: 3                 # G2
   min_records: 60
+  # Variants of G3 (17 Dec 2026), off by default. `nudge` lists the inputs of a ridge regression that replaces the
+  # plain intercept + slope, for the runs in `nudge_runs`: gap (G2's error), gap_rel (gap minus its own average over
+  # the previous `nudge_typical_days`), trend (gap in the last hour minus the gap over the window), gap_sin, gap_cos.
+  nudge: []
+  nudge_runs: [early, morning, noon]
+  nudge_ridge: 10.0                     # shrinkage in "days of data" on standardised inputs
+  nudge_typical_days: 30
 
 deviation:
   miss_threshold_c: 2                   # H3
