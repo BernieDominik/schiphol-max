@@ -1,0 +1,37 @@
+{
+ "f5_student_t": {
+  "n": 59,
+  "mean_diff": -0.030888135593220352,
+  "ci_low": -0.05702339957264957,
+  "ci_high": 0.0014885582885489624,
+  "excludes_zero": false
+ },
+ "f1_recent_spread": {
+  "n": 59,
+  "mean_diff": 0.01612033898305083,
+  "ci_low": -0.027921881355932234,
+  "ci_high": 0.0625576128472222,
+  "excludes_zero": false
+ },
+ "f1_recent_spread_f5": {
+  "n": 59,
+  "mean_diff": -0.014084745762711874,
+  "ci_low": -0.053923220338983065,
+  "ci_high": 0.024863999999999987,
+  "excludes_zero": false
+ },
+ "e3_mlpol": {
+  "n": 59,
+  "mean_diff": -0.051506779661016966,
+  "ci_low": -0.14030961718750004,
+  "ci_high": 0.025370433728448247,
+  "excludes_zero": false
+ },
+ "f6_disagreement": {
+  "n": 59,
+  "mean_diff": -0.051257627118644074,
+  "ci_low": -0.13450419710959455,
+  "ci_high": 0.028488796296296304,
+  "excludes_zero": false
+ }
+}

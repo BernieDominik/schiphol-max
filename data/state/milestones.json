@@ -354,22 +354,33 @@
    "warnings": 0
   },
   "2026-12-16": {
-   "reproduced": "ok"
+   "collection_problems": 0,
+   "reproduced": "ok",
+   "warnings": 0
   }
  },
  "events": [
   {
    "at": "2026-10-17T05:02:33Z",
    "event": "M0 and M7 passed (7 clean days in a row); same-day runs switched on; gap since go-live filled by replay"
+  },
+  {
+   "at": "2026-12-17T06:04:04Z",
+   "event": "criterion 10 passed (2026-10-18 to 2026-12-16); no refinement beat the live forecasts with an interval excluding zero; nothing changed (details: reports/soak_variants.json). Evening run moves to 20:45 UTC from 2026-12-17."
   }
  ],
  "m0_m7_passed": "2026-10-16",
  "notes": [
   "30 Nov - 8 Dec 2026: ICON-D2 and ICON-EU runs were not collected (our collector relied on a stalled latest.json; the check misread it as a source gap). Under the rules these 9 days would have restarted the soak. The product owner decided on 9 Dec to keep counting. Forecasts on those days used 6 of 8 models."
  ],
- "overrides": {},
+ "overrides": {
+  "schedule.forecast_runs.evening.later": {
+   "from": "2026-12-17",
+   "time": "20:45Z"
+  }
+ },
  "same_day_from": "2026-10-17T05:02:33Z",
- "soak_passed": null,
+ "soak_passed": "2026-12-16",
  "soak_start": "2026-10-18",
- "streak": 0
+ "streak": 60
 }

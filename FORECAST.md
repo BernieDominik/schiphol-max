@@ -38,6 +38,6 @@ Chance of a miss of 2 °C or more against the standard forecast: 19% (typical 23
 | Tue 22 Dec | 8 °C | 16% | 69% |
 | Wed 23 Dec | 9 °C | 14% | 63% |
 
-**System status:** All runs live since 2026-10-17. 60-day soak: 0/60 clean days in a row.
+**System status:** All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md.
 
 Data: Open-Meteo (CC BY 4.0), KNMI, DWD, Iowa Environmental Mesonet, NOAA Aviation Weather Center.
