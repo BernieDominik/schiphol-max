@@ -367,6 +367,10 @@
   {
    "at": "2026-12-17T06:04:04Z",
    "event": "criterion 10 passed (2026-10-18 to 2026-12-16); no refinement beat the live forecasts with an interval excluding zero; nothing changed (details: reports/soak_variants.json). Evening run moves to 20:45 UTC from 2026-12-17."
+  },
+  {
+   "at": "2026-12-17T08:20:00Z",
+   "event": "adopted b3_p2 (blend weights 1/MAE^2, blend.mae_power 2.0); takes effect at the next refit, 2026-12-20 (details: reports/decisions.md)"
   }
  ],
  "m0_m7_passed": "2026-10-16",
@@ -374,6 +378,7 @@
   "30 Nov - 8 Dec 2026: ICON-D2 and ICON-EU runs were not collected (our collector relied on a stalled latest.json; the check misread it as a source gap). Under the rules these 9 days would have restarted the soak. The product owner decided on 9 Dec to keep counting. Forecasts on those days used 6 of 8 models."
  ],
  "overrides": {
+  "blend.mae_power": 2.0,
   "schedule.forecast_runs.evening.later": {
    "from": "2026-12-17",
    "time": "20:45Z"
