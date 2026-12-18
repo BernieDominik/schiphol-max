@@ -219,13 +219,23 @@ class Data:
             return None
         return hit[0], src, hit[1]
 
-    def newest_run(self, model: str, issue: int, start: int, end: int, max_back: int = 24) -> Run | None:
-        """Newest exact run published before `issue` that covers every hour of [start, end)."""
+    def newest_run(self, model: str, issue: int, start: int, end: int, max_back: int = 24,
+                   count_late: bool = False) -> Run | None:
+        """Newest exact run published before `issue` that covers every hour of [start, end).
+
+        Looks back over the last `max_back` runs that were available at `issue`. Runs that reached us later
+        (a backfill) do not count, so they cannot push out the run a past forecast used.
+        `count_late` restores the old behaviour, which did count them (see learn.LATE_RUNS_COUNTED)."""
         ms = self.models[model]
-        k = bisect_right(ms.run_times, issue)
-        for run in reversed(ms.runs[max(0, k - max_back):k]):
-            if run.available <= issue and run.covers(start, end):
+        seen = 0
+        for i in range(bisect_right(ms.run_times, issue) - 1, -1, -1):
+            run = ms.runs[i]
+            usable = run.available <= issue
+            if usable and run.covers(start, end):
                 return run
+            seen += usable or count_late
+            if seen >= max_back:
+                break
         return None
 
     def run_at(self, model: str, run: int) -> Run | None:

@@ -22,7 +22,8 @@ class RawForecast:
     run_obj: object | None = None   # the exact run, for same-day error tracking
 
 
-def raw_forecast(data: Data, model: str, lead: int, target_day: date, issue: int) -> RawForecast | None:
+def raw_forecast(data: Data, model: str, lead: int, target_day: date, issue: int,
+                 count_late: bool = False) -> RawForecast | None:
     """Raw forecast available at `issue`.
 
     Day-ahead (lead >= 1): the newest published run covering every hour of the target day; before the
@@ -33,7 +34,7 @@ def raw_forecast(data: Data, model: str, lead: int, target_day: date, issue: int
     """
     start, end = day_bounds(target_day)
     if lead >= 1:
-        run = data.newest_run(model, issue, start, end)
+        run = data.newest_run(model, issue, start, end, count_late=count_late)
         if run is not None:
             _, temps = run.values(start, end)
             mx = float(temps.max())
@@ -47,7 +48,7 @@ def raw_forecast(data: Data, model: str, lead: int, target_day: date, issue: int
     rest = issue - issue % HOUR
     if rest >= end:
         return None
-    run = data.newest_run(model, issue, rest, end)
+    run = data.newest_run(model, issue, rest, end, count_late=count_late)
     if run is None:
         return None
     _, temps = run.values(rest, end)

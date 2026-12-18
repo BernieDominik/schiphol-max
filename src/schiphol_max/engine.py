@@ -86,7 +86,7 @@ def model_maes(ctx: Ctx, key, issue: int, models: list[str], P: dict, settings: 
         idx = idx[pairs.day_ord[idx] >= today - window]
         if pc is None or len(idx) == 0:
             continue
-        x = pairs.series(m, key)["x"][idx]
+        x = pairs.series(m, key, issue)["x"][idx]
         out[m] = float(np.mean(np.abs(pairs.y[idx] - predict(pc, x, pairs.doy[idx]))))
     return out
 

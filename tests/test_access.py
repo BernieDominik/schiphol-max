@@ -6,7 +6,7 @@ import numpy as np
 
 from schiphol_max.access import Data, ModelSeries, Run
 from schiphol_max.config import load_config
-from schiphol_max.timeutil import HOUR, day_bounds, parse_ts
+from schiphol_max.timeutil import HOUR, day_bounds, from_ts, parse_ts
 
 CFG = load_config()
 
@@ -46,6 +46,23 @@ def test_newest_run_respects_publish_time_and_coverage():
     assert d.newest_run("icon_d2", parse_ts("2026-10-08T00:00Z"), start2, end2) is None
 
 
+def test_backfilled_runs_do_not_push_out_the_run_a_forecast_used():
+    d = make_data()
+    issue = parse_ts("2026-12-03T20:00Z")
+    start, end = day_bounds(date(2026, 12, 4))
+    add_run(d, "icon_d2", "2026-11-29T12:00Z", "2026-11-29T13:30Z", hours=132, base=7)
+    before = d.newest_run("icon_d2", issue, start, end)
+    assert before is not None and before.temp[0] == 7
+    # 30 newer runs that only reached us on 9 December
+    first = parse_ts("2026-11-29T15:00Z")
+    for i in range(30):
+        run = first + i * 3 * HOUR
+        add_run(d, "icon_d2", from_ts(run).isoformat(), "2026-12-09T09:00Z", hours=132, base=20)
+    assert d.newest_run("icon_d2", issue, start, end) is before
+    # once they are available, the newest one is used
+    assert d.newest_run("icon_d2", parse_ts("2026-12-09T10:00Z"), start, end).temp[0] == 20
+
+
 def test_previous_runs_source_is_never_older_than_the_truth():
     d = make_data()
     # ICON-EU short runs (03/09/15/21 UTC) do not reach day 1; the true source of day-1 values at 05 UTC is the
@@ -66,3 +83,25 @@ def test_reports_are_filtered_by_receipt_not_observation_time():
     assert d.max_so_far(date(2026, 7, 1), parse_ts("2026-07-01T10:00Z")) is None
     assert d.max_so_far(date(2026, 7, 1), parse_ts("2026-07-01T10:30Z")) == 25
     assert d.max_so_far(date(2026, 7, 1), parse_ts("2026-07-01T10:31Z")) == 27
+
+
+def test_learning_keeps_the_old_history_only_until_the_switch(monkeypatch):
+    """Forecasts made between the backfill and the 20 Dec refit re-run with the history they learned from."""
+    from schiphol_max import learn
+
+    def fake_raw(data, model, lead, day, issue, count_late=False):
+        return learn.RawForecast(model, 1.0 if count_late else 2.0, None, "single", False, 0.0)
+
+    monkeypatch.setattr(learn, "raw_forecast", fake_raw)
+    d = make_data()
+    d.target = lambda day: None
+    pairs = learn.Pairs(CFG, d, date(2026, 11, 28), date(2026, 12, 20))
+    i = pairs.index_of(date(2026, 12, 4))
+
+    def x(as_of):
+        return pairs.series("icon_eu", ("evening", 1), parse_ts(as_of))["x"]
+
+    assert x("2026-12-09T09:00Z")[i] == 2          # before the backfill
+    assert x("2026-12-18T11:00Z")[i] == 1          # after it, until the switch
+    assert x("2026-12-18T11:00Z")[0] == 2          # other days are untouched
+    assert x("2026-12-20T03:00Z")[i] == 2          # from the refit of 20 December

@@ -100,7 +100,7 @@ def _anchor_sigma(ctx, key, R: int) -> float:
     m = cfg["anchor_model"]
     idx = pairs.known(m, key, R)
     if len(idx) >= MIN_FIT_DAYS:
-        x = pairs.series(m, key)["x"][idx]
+        x = pairs.series(m, key, R)["x"][idx]
         p = fit_correction(x, pairs.y[idx], pairs.doy[idx], cfg["correction"]["ridge_alpha"],
                            cfg["correction"]["seasonal_after_days"])
         res = pairs.y[idx] - predict(p, x, pairs.doy[idx])
@@ -129,7 +129,7 @@ def refit(ctx, R: int) -> dict:
             idx = pairs.known(m, key, R)
             if len(idx) < MIN_FIT_DAYS:
                 continue
-            x = pairs.series(m, key)["x"][idx]
+            x = pairs.series(m, key, R)["x"][idx]
             p = fit_correction(x, pairs.y[idx], pairs.doy[idx], corr["ridge_alpha"], corr["seasonal_after_days"])
             out["corrections"].setdefault(m, {})[keystr(key)] = {k: (round(v, 6) if isinstance(v, float) else v)
                                                                  for k, v in p.items()}

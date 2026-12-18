@@ -15,7 +15,13 @@ from .config import Config
 from .correct import predict
 from .reduce import RawForecast, raw_forecast
 from .schedule import issue_time, keys
-from .timeutil import daterange
+from .timeutil import daterange, parse_ts
+
+# The ICON runs of 30 Nov - 8 Dec 2026 were backfilled on 9 Dec at 09:09 UTC. Until the fix, they pushed older runs out
+# of the look-back, so forecasts made after the backfill learned from slightly different ICON history for these days.
+# Forecasts and refits in this period keep that history, so they re-run identically. Never change these values.
+LATE_RUNS_COUNTED = (parse_ts("2026-12-09T09:09:00Z"), parse_ts("2026-12-20T03:00:00Z"))   # [from, until)
+LATE_RUNS_DAYS = (date(2026, 11, 30), date(2026, 12, 16))                                  # target days affected
 
 
 class Pairs:
@@ -49,8 +55,24 @@ class Pairs:
             self.raw[ck] = raw_forecast(self.data, model, key[1], day, issue_time(self.cfg, key[0], key[1], day))
         return self.raw[ck]
 
-    def series(self, model: str, key: tuple[str, int]) -> dict[str, np.ndarray]:
-        """x (raw forecast, NaN when missing) for every day of the range."""
+    def series(self, model: str, key: tuple[str, int], as_of: int) -> dict[str, np.ndarray]:
+        """x (raw forecast, NaN when missing) for every day of the range, as learned from at `as_of`."""
+        if LATE_RUNS_COUNTED[0] <= as_of < LATE_RUNS_COUNTED[1]:
+            return self._series_late_runs_counted(model, key)
+        return self._series(model, key)
+
+    def _series_late_runs_counted(self, model: str, key: tuple[str, int]) -> dict[str, np.ndarray]:
+        ak = ("_late", model, key)
+        if ak not in self.arrays:
+            x = self._series(model, key)["x"].copy()
+            for d in daterange(*LATE_RUNS_DAYS):
+                if self.first_day <= d <= self.last_day:
+                    r = raw_forecast(self.data, model, key[1], d, issue_time(self.cfg, key[0], key[1], d), count_late=True)
+                    x[self.index_of(d)] = np.nan if r is None else r.value
+            self.arrays[ak] = {"x": x}
+        return self.arrays[ak]
+
+    def _series(self, model: str, key: tuple[str, int]) -> dict[str, np.ndarray]:
         ak = (model, key)
         if ak not in self.arrays:
             x = np.full(len(self.days), np.nan)
@@ -63,7 +85,7 @@ class Pairs:
 
     def known(self, model: str, key: tuple[str, int], as_of: int) -> np.ndarray:
         """Index of days with a raw forecast issued before `as_of` and a target known by `as_of`."""
-        x = self.series(model, key)["x"]
+        x = self.series(model, key, as_of)["x"]
         return np.nonzero(~np.isnan(x) & (self.issue[key] < as_of) & (self.y_avail <= as_of))[0]
 
     def bias_weight(self, model: str) -> np.ndarray:
@@ -110,7 +132,7 @@ def running_bias(residuals: np.ndarray, weights: np.ndarray) -> float:
 def corrected_history(pairs: Pairs, model: str, key: tuple[str, int], params: dict, as_of: int):
     """(index, residuals of the regression) for days known at `as_of`, in date order."""
     idx = pairs.known(model, key, as_of)
-    x = pairs.series(model, key)["x"][idx]
+    x = pairs.series(model, key, as_of)["x"][idx]
     yhat = predict(params, x, pairs.doy[idx])
     return idx, pairs.y[idx] - yhat
 

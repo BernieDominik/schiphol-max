@@ -31,7 +31,7 @@ def error_table(ctx: Ctx, as_of: int, base_frame=None) -> list[dict]:
             idx = pairs.known(m, ("evening", lead), as_of)
             if len(idx) == 0:
                 continue
-            x, y = pairs.series(m, ("evening", lead))["x"][idx], pairs.y[idx]
+            x, y = pairs.series(m, ("evening", lead), as_of)["x"][idx], pairs.y[idx]
             for s in SEASONS:
                 sel = slice(None) if s == "all" else seasons[idx] == s
                 if np.sum(np.ones(len(idx))[sel]) >= 10:

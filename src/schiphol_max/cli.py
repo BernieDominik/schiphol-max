@@ -170,8 +170,10 @@ def cmd_compare(args) -> int:
 
 def cmd_reproduce(args) -> int:
     from .engine import build_ctx
+    from . import milestones
     from .reproduce import reproduce_range
     cfg = _cfg(args)
+    cfg = milestones.apply_overrides(cfg, milestones.load(cfg))   # the schedule in force, as the live job uses it
     ctx = build_ctx(cfg, log=_log)
     n, diffs = reproduce_range(ctx, date.fromisoformat(args.start), date.fromisoformat(args.end), _log)
     for d in diffs[:20]:
