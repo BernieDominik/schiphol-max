@@ -9787,3 +9787,19 @@
 {"ts": "2026-12-18T00:03:04Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
 {"ts": "2026-12-18T00:03:04Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-18T00:03:04Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-18T00:45:36Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:45:37Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1797530400, 'aifs_single': 1797530400, 'harmonie_nl': 1797541200, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1797530400, 'ukmo_global': 1797508800, 'arpege_europe': 1797530400}"}
+{"ts": "2026-12-18T00:45:37Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:45:37Z", "job": "single_runs", "event": "success", "detail": "{'2026-12-17T18:00:00Z': {'ukmo_global': 'unavailable'}}"}
+{"ts": "2026-12-18T00:45:37Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:45:46Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-18T00:45:46Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:53:21Z", "job": "mosmix", "event": "failure", "detail": "FetchError: https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/06240/kml/ -> ConnectTimeout: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Max retries exceeded with url: /weather/local_forecasts/mos/MOSMIX_L/single_stations/06240/kml/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendata.dwd.de', port=443) at 0x7fc499b4bd40>, 'Connection to opendata.dwd.de timed out. (connect timeout=60)'))"}
+{"ts": "2026-12-18T00:53:21Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:53:21Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-18T00:53:21Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:53:22Z", "job": "ingest", "event": "success", "detail": "2"}
+{"ts": "2026-12-18T00:53:26Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:53:26Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
+{"ts": "2026-12-18T00:53:26Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-18T00:53:26Z", "job": "forecast page", "event": "success", "detail": "2 days"}
