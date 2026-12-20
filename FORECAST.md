@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 2% (typical 4%)
 ```
 
 ```
-Mon 21 Dec, issued Sat 21:45
-    7 °C  12%
-    8 °C  30%
-    9 °C  34%   most likely
-   10 °C  17%
-   11 °C   4%
-  other    3%
-Standard forecast 8 °C: 55% chance the maximum is higher, 15% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 24% (typical 23%).
+Mon 21 Dec, issued Sun 21:45
+    7 °C   3%
+    8 °C  22%
+    9 °C  43%   most likely
+   10 °C  26%
+   11 °C   5%
+  other    1%
+Standard forecast 9 °C: 31% chance the maximum is higher, 26% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 9% (typical 17%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Mon 21 Dec | 9 °C | 34% | 97% |
-| Tue 22 Dec | 8 °C | 29% | 93% |
-| Wed 23 Dec | 9 °C | 23% | 85% |
-| Thu 24 Dec | 10 °C | 19% | 77% |
-| Fri 25 Dec | 10 °C | 16% | 69% |
-| Sat 26 Dec | 10 °C | 14% | 63% |
+| Tue 22 Dec | 8 °C | 36% | 97% |
+| Wed 23 Dec | 10 °C | 30% | 94% |
+| Thu 24 Dec | 12 °C | 24% | 87% |
+| Fri 25 Dec | 12 °C | 19% | 78% |
+| Sat 26 Dec | 12 °C | 16% | 70% |
+| Sun 27 Dec | 10 °C | 14% | 63% |
 
 **System status:** All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md.
 
