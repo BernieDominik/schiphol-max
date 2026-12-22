@@ -12444,3 +12444,23 @@
 {"ts": "2026-12-21T23:02:45Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
 {"ts": "2026-12-21T23:02:45Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-21T23:02:46Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-22T00:02:30Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:31Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1797876000, 'aifs_single': 1797876000, 'harmonie_nl': 1797886800, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1797876000, 'ukmo_global': 1797854400, 'arpege_europe': 1797876000}"}
+{"ts": "2026-12-22T00:02:31Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:35Z", "job": "single_runs", "event": "success", "detail": "{'2026-12-21T18:00:00Z': {'ifs_hres': 'ok', 'aifs_single': 'ok', 'icon_d2': 'ok', 'icon_eu': 'ok', 'gfs': 'ok', 'ukmo_global': 'unavailable'}, '2026-12-21T21:00:00Z': {'harmonie_nl': 'ok'}}"}
+{"ts": "2026-12-22T00:02:35Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:40Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-22T00:02:40Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:41Z", "job": "mosmix", "event": "success", "detail": "[]"}
+{"ts": "2026-12-22T00:02:41Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:42Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-22T00:02:42Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:44Z", "job": "ingest", "event": "success", "detail": "17"}
+{"ts": "2026-12-22T00:02:55Z", "job": "settle", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:02:55Z", "job": "settle", "event": "success", "detail": "11"}
+{"ts": "2026-12-22T00:02:55Z", "job": "reproduce", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:03:03Z", "job": "reproduce", "event": "success", "detail": "[]"}
+{"ts": "2026-12-22T00:03:03Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:03:03Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
+{"ts": "2026-12-22T00:03:03Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-22T00:03:03Z", "job": "forecast page", "event": "success", "detail": "2 days"}
