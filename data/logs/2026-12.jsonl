@@ -12822,3 +12822,6 @@
 {"ts": "2026-12-22T14:02:44Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
 {"ts": "2026-12-22T14:02:44Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-22T14:02:45Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-22T15:02:37Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-22T15:02:38Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1797919200, 'aifs_single': 1797919200, 'harmonie_nl': 1797940800, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1797919200, 'ukmo_global': 1797919200, 'arpege_europe': 1797919200}"}
+{"ts": "2026-12-22T15:02:38Z", "job": "single_runs", "event": "start", "detail": ""}
