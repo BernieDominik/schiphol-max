@@ -3,16 +3,16 @@
 Highest temperature of the Amsterdam day at Schiphol, in whole °C: the highest half-hourly airport report (the figure the Weather Underground history page is built from). Each degree gets its own probability.
 
 ```
-Wed 23 Dec, issued Wed 09:00
-    9 °C   1%
-   10 °C  16%
-   11 °C  44%   most likely
-   12 °C  32%
-   13 °C   6%
+Wed 23 Dec, issued Wed 12:00
+    9 °C   3%
+   10 °C  26%
+   11 °C  49%   most likely
+   12 °C  19%
+   13 °C   2%
   other    1%
 Maximum so far today: 8 °C.
-Standard forecast 11 °C: 38% chance the maximum is higher, 18% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 8% (typical 19%).
+Standard forecast 11 °C: 22% chance the maximum is higher, 30% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 5% (typical 14%).
 ```
 
 ```
