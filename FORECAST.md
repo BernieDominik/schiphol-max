@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 2% (typical 4%)
 ```
 
 ```
-Thu 24 Dec, issued Tue 21:45
-   10 °C   7%
-   11 °C  25%
-   12 °C  37%   most likely
-   13 °C  23%
-   14 °C   6%
-  other    2%
-Standard forecast 11 °C: 67% chance the maximum is higher, 8% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 31% (typical 23%).
+Thu 24 Dec, issued Wed 21:45
+   10 °C   5%
+   11 °C  28%
+   12 °C  43%   most likely
+   13 °C  20%
+   14 °C   3%
+  other    1%
+Standard forecast 11 °C: 66% chance the maximum is higher, 6% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 24% (typical 17%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Thu 24 Dec | 12 °C | 37% | 98% |
-| Fri 25 Dec | 13 °C | 29% | 94% |
-| Sat 26 Dec | 12 °C | 25% | 89% |
-| Sun 27 Dec | 10 °C | 19% | 78% |
-| Mon 28 Dec | 10 °C | 16% | 69% |
-| Tue 29 Dec | 11 °C | 14% | 64% |
+| Fri 25 Dec | 13 °C | 34% | 97% |
+| Sat 26 Dec | 12 °C | 31% | 95% |
+| Sun 27 Dec | 9 °C | 25% | 88% |
+| Mon 28 Dec | 11 °C | 19% | 78% |
+| Tue 29 Dec | 10 °C | 16% | 70% |
+| Wed 30 Dec | 10 °C | 14% | 63% |
 
 **System status:** All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md.
 
