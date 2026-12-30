@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 1% (typical 4%)
 ```
 
 ```
-Thu 31 Dec, issued Tue 21:45
-    5 °C   2%
-    6 °C  14%
-    7 °C  33%   most likely
-    8 °C  33%
-    9 °C  14%
-  other    3%
-Standard forecast 7 °C: 49% chance the maximum is higher, 17% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 19% (typical 22%).
+Thu 31 Dec, issued Wed 21:45
+    5 °C   1%
+    6 °C  12%
+    7 °C  38%   most likely
+    8 °C  37%
+    9 °C  11%
+  other    2%
+Standard forecast 7 °C: 49% chance the maximum is higher, 13% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 14% (typical 16%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Thu 31 Dec | 7 °C | 33% | 97% |
-| Fri 01 Jan | 7 °C | 29% | 93% |
-| Sat 02 Jan | 7 °C | 25% | 89% |
-| Sun 03 Jan | 7 °C | 20% | 79% |
-| Mon 04 Jan | 6 °C | 17% | 71% |
-| Tue 05 Jan | 6 °C | 14% | 64% |
+| Fri 01 Jan | 7 °C | 34% | 97% |
+| Sat 02 Jan | 7 °C | 29% | 94% |
+| Sun 03 Jan | 7 °C | 24% | 88% |
+| Mon 04 Jan | 7 °C | 19% | 78% |
+| Tue 05 Jan | 7 °C | 17% | 71% |
+| Wed 06 Jan | 9 °C | 14% | 63% |
 
 **System status:** All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md.
 
