@@ -18218,3 +18218,19 @@
 {"ts": "2026-12-31T00:02:52Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
 {"ts": "2026-12-31T00:02:52Z", "job": "forecast page", "event": "start", "detail": ""}
 {"ts": "2026-12-31T00:02:52Z", "job": "forecast page", "event": "success", "detail": "2 days"}
+{"ts": "2026-12-31T00:06:54Z", "job": "latest_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:06:55Z", "job": "latest_runs", "event": "success", "detail": "{'ifs_hres': 1798653600, 'aifs_single': 1798653600, 'harmonie_nl': 1798664400, 'icon_d2': 1796050800, 'icon_eu': 1796040000, 'gfs': 1798653600, 'ukmo_global': 1798632000, 'arpege_europe': 1798653600}"}
+{"ts": "2026-12-31T00:06:55Z", "job": "single_runs", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:06:56Z", "job": "single_runs", "event": "success", "detail": "{'2026-12-29T00:00:00Z': {'ukmo_global': 'unavailable'}, '2026-12-30T18:00:00Z': {'ukmo_global': 'unavailable'}}"}
+{"ts": "2026-12-31T00:06:56Z", "job": "awc_metar", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:06:56Z", "job": "awc_metar", "event": "success", "detail": ""}
+{"ts": "2026-12-31T00:06:56Z", "job": "mosmix", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:06:57Z", "job": "mosmix", "event": "success", "detail": "[]"}
+{"ts": "2026-12-31T00:06:57Z", "job": "publish_times", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:06:57Z", "job": "publish_times", "event": "success", "detail": "[None, None]"}
+{"ts": "2026-12-31T00:06:57Z", "job": "ingest", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:06:58Z", "job": "ingest", "event": "success", "detail": "2"}
+{"ts": "2026-12-31T00:07:02Z", "job": "milestones", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:07:02Z", "job": "milestones", "event": "success", "detail": "All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md."}
+{"ts": "2026-12-31T00:07:02Z", "job": "forecast page", "event": "start", "detail": ""}
+{"ts": "2026-12-31T00:07:02Z", "job": "forecast page", "event": "success", "detail": "2 days"}
