@@ -3,19 +3,6 @@
 Highest temperature of the Amsterdam day at Schiphol, in whole °C: the highest half-hourly airport report (the figure the Weather Underground history page is built from). Each degree gets its own probability.
 
 ```
-Thu 31 Dec, issued Thu 15:00
-    5 °C   0%
-    6 °C   0%
-    7 °C  68%   most likely
-    8 °C  30%
-    9 °C   1%
-  other    1%
-Maximum so far today: 7 °C.
-Standard forecast 7 °C: 31% chance the maximum is higher, 0% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 2% (typical 4%).
-```
-
-```
 Fri 1 Jan, issued Thu 21:45
     4 °C   2%
     5 °C  15%
@@ -25,6 +12,18 @@ Fri 1 Jan, issued Thu 21:45
   other    2%
 Standard forecast 6 °C: 42% chance the maximum is higher, 17% lower.
 Chance of a miss of 2 °C or more against the standard forecast: 11% (typical 16%).
+```
+
+```
+Sat 2 Jan, issued Thu 21:45
+    4 °C   3%
+    5 °C  15%
+    6 °C  34%   most likely
+    7 °C  32%
+    8 °C  12%
+  other    3%
+Standard forecast 6 °C: 47% chance the maximum is higher, 19% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 18% (typical 22%).
 ```
 
 ## Next days (evening run)
