@@ -16,27 +16,27 @@ Chance of a miss of 2 °C or more against the standard forecast: 2% (typical 4%)
 ```
 
 ```
-Fri 1 Jan, issued Wed 21:45
-    5 °C  13%
-    6 °C  33%
-    7 °C  34%   most likely
-    8 °C  15%
-    9 °C   3%
-  other    3%
-Standard forecast 6 °C: 52% chance the maximum is higher, 16% lower.
-Chance of a miss of 2 °C or more against the standard forecast: 21% (typical 22%).
+Fri 1 Jan, issued Thu 21:45
+    4 °C   2%
+    5 °C  15%
+    6 °C  41%   most likely
+    7 °C  33%
+    8 °C   8%
+  other    2%
+Standard forecast 6 °C: 42% chance the maximum is higher, 17% lower.
+Chance of a miss of 2 °C or more against the standard forecast: 11% (typical 16%).
 ```
 
 ## Next days (evening run)
 
 | Day | Most likely | Probability | Five listed degrees cover |
 | --- | --- | --- | --- |
-| Fri 01 Jan | 7 °C | 34% | 97% |
-| Sat 02 Jan | 7 °C | 29% | 94% |
-| Sun 03 Jan | 7 °C | 24% | 88% |
-| Mon 04 Jan | 7 °C | 19% | 78% |
-| Tue 05 Jan | 7 °C | 17% | 71% |
-| Wed 06 Jan | 9 °C | 14% | 63% |
+| Sat 02 Jan | 6 °C | 34% | 97% |
+| Sun 03 Jan | 7 °C | 30% | 94% |
+| Mon 04 Jan | 6 °C | 25% | 89% |
+| Tue 05 Jan | 7 °C | 20% | 79% |
+| Wed 06 Jan | 10 °C | 17% | 71% |
+| Thu 07 Jan | 11 °C | 14% | 63% |
 
 **System status:** All runs live. 60-day soak passed on 2026-12-16; see reports/checks/M10.md.
 
